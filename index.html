@@ -6,21 +6,20 @@
 <title>Desktop Cleaner</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;overflow:hidden;font-family:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;background:#0b1d4a}
+html,body{height:100%;overflow:hidden;font-family:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;background:#0b0f26}
 
-#desktop{position:fixed;inset:0;background:
-  radial-gradient(ellipse 55% 45% at 32% 62%, rgba(120,175,255,.85), transparent 70%),
-  radial-gradient(ellipse 45% 40% at 68% 38%, rgba(95,105,240,.8), transparent 70%),
-  radial-gradient(ellipse 35% 30% at 55% 78%, rgba(175,205,255,.55), transparent 70%),
-  linear-gradient(160deg,#0b1d4a 0%,#1a3a8a 45%,#2b5bd0 70%,#0d1f55 100%);}
+#desktop{position:fixed;inset:0;background:#0b0f26 0 0/100% 100% no-repeat}
+#wall{position:fixed;inset:0;width:100%;height:100%}
 
 .icon{position:absolute;left:0;top:0;width:78px;will-change:transform;cursor:default}
-.icon .in{padding:6px 2px 4px;border-radius:4px;display:flex;flex-direction:column;align-items:center;gap:4px;color:#fff;font-size:12px;text-align:center;line-height:1.2;text-shadow:0 1px 3px rgba(0,0,0,.9);transition:transform .35s ease-in,opacity .35s ease-in}
-.icon .in:hover{background:rgba(255,255,255,.13)}
+.icon .in{padding:6px 2px 4px;border-radius:4px;display:flex;flex-direction:column;align-items:center;gap:3px;color:#fff;font-size:12px;text-align:center;line-height:1.25;text-shadow:0 0 2px rgba(0,0,0,.9),0 1px 3px rgba(0,0,0,.8);transition:transform .35s ease-in,opacity .35s ease-in}
+.icon .in:hover{background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.icon.custom .in{padding:0;display:block}
+.icon.custom .in:hover{background:none;box-shadow:none}
+.icon.custom canvas{display:block}
 .icon.poof .in{transform:scale(.15) rotate(20deg);opacity:0}
-.icon.nofade .in{transition:none}
-.icon svg{width:44px;height:44px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
-.icon span{max-width:74px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}
+.icon svg{width:46px;height:46px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+.icon span{max-width:76px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}
 
 .win{position:absolute;left:0;top:0;background:#202020;border:1px solid rgba(255,255,255,.1);border-radius:8px;box-shadow:0 18px 50px rgba(0,0,0,.6),0 2px 6px rgba(0,0,0,.4);color:#f3f3f3;display:none}
 .win.show{display:block;animation:pop .2s ease-out}
@@ -59,7 +58,7 @@ html,body{height:100%;overflow:hidden;font-family:"Segoe UI Variable Text","Sego
 @keyframes slide{from{left:-35%}to{left:100%}}
 #splash .msg{font-size:12px;color:#bbb;height:16px}
 
-#taskbar{position:fixed;left:0;right:0;bottom:0;height:48px;background:rgba(28,30,40,.82);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-top:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;z-index:2000}
+#taskbar{position:fixed;left:0;right:0;bottom:0;height:48px;background:rgba(28,28,36,.85);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-top:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;z-index:2000}
 .apps{display:flex;gap:4px}
 .app{width:40px;height:40px;border-radius:4px;display:grid;place-items:center;position:relative}
 .app:hover{background:rgba(255,255,255,.08)}
@@ -70,15 +69,38 @@ html,body{height:100%;overflow:hidden;font-family:"Segoe UI Variable Text","Sego
 .tray{position:absolute;right:10px;display:flex;align-items:center;gap:14px;color:#fff;font-size:12px}
 .clock{text-align:right;line-height:1.3}
 
-#start{position:fixed;inset:0;z-index:5000;background:rgba(5,10,30,.9);display:grid;place-items:center;color:#fff;text-align:center;padding:20px}
-#start h1{font-size:30px;font-weight:600;margin-bottom:6px}
-#start p{opacity:.75;font-size:14px;margin-bottom:22px}
-#start button{font:inherit;font-size:16px;padding:12px 34px;border-radius:6px;border:0;background:#4cc2ff;color:#00182b;font-weight:600;cursor:pointer}
-#start small{display:block;margin-top:16px;opacity:.5;font-size:12px}
+/* ---------- start screen ---------- */
+#start{position:fixed;inset:0;z-index:5000;background:rgba(5,8,20,.8);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto;color:#f3f3f3;touch-action:auto}
+.card{width:min(580px,100%);margin:auto;background:#1f1f1f;border:1px solid #333;border-radius:12px;padding:26px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.card h1{font-size:24px;font-weight:600}
+.card .lead{color:#aaa;font-size:14px;margin:4px 0 20px}
+.card .opt{font-size:14px;margin-bottom:10px}
+.card .opt span{color:#888;font-size:12.5px}
+.zones{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.zone{position:relative;height:130px;border:2px dashed #4a4a4a;border-radius:10px;background:#171717 center/cover no-repeat;display:flex;align-items:flex-end;overflow:hidden;cursor:pointer;transition:border-color .15s}
+.zone:hover,.zone.over{border-color:#4cc2ff}
+.zone.has{border-style:solid;border-color:#3d6b3d}
+.zone .zi{width:100%;padding:9px 10px;background:rgba(0,0,0,.65);font-size:12.5px;line-height:1.35}
+.zone .zi b{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#4cc2ff;color:#00182b;font-size:11px;margin-right:4px}
+.zone .plus{position:absolute;top:34%;left:50%;transform:translate(-50%,-50%);font-size:28px;color:#666}
+.zone.has .plus{display:none}
+details{margin:12px 0 4px;font-size:13px}
+summary{cursor:pointer;color:#4cc2ff}
+details ol{margin:8px 0 0 20px;color:#ccc;line-height:1.65}
+details p{color:#999;margin-top:6px;font-size:12.5px}
+.status{min-height:20px;font-size:13px;margin:10px 0 14px;color:#aaa}
+.status.err{color:#ff8a8a}.status.ok{color:#6ccb5f}
+.go{display:flex;gap:10px;flex-wrap:wrap}
+.go button{font:inherit;font-size:15px;padding:11px 22px;border-radius:6px;border:1px solid #4cc2ff;background:#4cc2ff;color:#00182b;font-weight:600;cursor:pointer}
+.go button.ghost{background:transparent;color:#f3f3f3;border-color:#555;font-weight:500}
+.go button:disabled{opacity:.35;cursor:not-allowed}
+.card small{display:block;margin-top:16px;color:#777;font-size:12px;line-height:1.5}
+@media (max-width:520px){.zones{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div id="desktop"></div>
+<canvas id="wall"></canvas>
 <div id="icons"></div>
 
 <div id="splash" class="win">
@@ -123,76 +145,257 @@ html,body{height:100%;overflow:hidden;font-family:"Segoe UI Variable Text","Sego
 </div>
 
 <div id="start">
-  <div>
+  <div class="card">
     <h1>🧹 Desktop Cleaner</h1>
-    <p>A totally real, extremely professional system utility.</p>
-    <button id="go">Launch</button>
-    <small>Best on a computer. It goes full screen; press Esc to leave.</small>
+    <p class="lead">A totally real, extremely professional system utility.</p>
+    <div class="opt">Use your own desktop <span>(optional)</span></div>
+    <div class="zones">
+      <label class="zone" id="z_with"><input type="file" accept="image/*" hidden><div class="plus">＋</div><div class="zi"><b>1</b>Screenshot <u>with</u> your icons</div></label>
+      <label class="zone" id="z_without"><input type="file" accept="image/*" hidden><div class="plus">＋</div><div class="zi"><b>2</b>Same desktop, icons <u>hidden</u></div></label>
+    </div>
+    <details>
+      <summary>How do I take these?</summary>
+      <ol>
+        <li>Minimize all windows (Windows key + D).</li>
+        <li>Press <b>Windows key + PrtScn</b>. It saves to Pictures → Screenshots.</li>
+        <li>Right-click the desktop → <b>View</b> → untick <b>Show desktop icons</b>.</li>
+        <li>Take a second screenshot, then turn the icons back on.</li>
+      </ol>
+      <p>On a Mac: Cmd + Shift + 3 takes a screenshot. To hide icons, move them into a folder for a moment.</p>
+    </details>
+    <div class="status" id="status"></div>
+    <div class="go">
+      <button id="goMine" disabled>Launch with my desktop</button>
+      <button id="goDemo" class="ghost">Use demo desktop</button>
+    </div>
+    <small>Your screenshots never leave your computer. Nothing is uploaded.<br>Best on a computer. It goes full screen; press Esc to leave.</small>
   </div>
 </div>
 
 <script>
-// ================= artwork =================
-const SVG = {
-  folder: `<svg viewBox="0 0 48 48"><path d="M4 12a3 3 0 0 1 3-3h11l4 4h19a3 3 0 0 1 3 3v3H4z" fill="#e8a800"/><path d="M4 18h40v20a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z" fill="#ffc83d"/></svg>`,
-  bin: `<svg viewBox="0 0 48 48"><path d="M12 14h24l-2.5 28a3 3 0 0 1-3 2.7h-13a3 3 0 0 1-3-2.7z" fill="#dfe6ee" stroke="#9aa7b4"/><rect x="9" y="9" width="30" height="5" rx="2" fill="#c3ccd6"/><path d="M19 20v18M24 20v18M29 20v18" stroke="#9aa7b4" stroke-width="1.6"/></svg>`,
-  img: `<svg viewBox="0 0 48 48"><rect x="5" y="8" width="38" height="32" rx="3" fill="#fff"/><rect x="8" y="11" width="32" height="26" rx="1.5" fill="#8fd3ff"/><circle cx="31" cy="18" r="3.5" fill="#ffd84d"/><path d="M8 37l10-13 7 8 5-5 10 10z" fill="#3fa34d"/></svg>`,
-  video: `<svg viewBox="0 0 48 48"><rect x="5" y="9" width="38" height="30" rx="3" fill="#3b3b4f"/><path d="m20 17 12 7-12 7z" fill="#fff"/></svg>`,
-  exe: `<svg viewBox="0 0 48 48"><rect x="5" y="8" width="38" height="32" rx="3" fill="#fff" stroke="#9aa7b4"/><rect x="5" y="8" width="38" height="8" rx="3" fill="#2d7dd2"/><rect x="11" y="22" width="26" height="3" fill="#c9d3dd"/><rect x="11" y="28" width="18" height="3" fill="#c9d3dd"/></svg>`,
+// ================= artwork (demo desktop) =================
+const FOLDER = `<svg viewBox="0 0 48 48"><defs><linearGradient id="gfb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4b000"/><stop offset="1" stop-color="#d48f00"/></linearGradient><linearGradient id="gff" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe07a"/><stop offset="1" stop-color="#ffc233"/></linearGradient></defs><path d="M3 11a3 3 0 0 1 3-3h11.5l4 4H42a3 3 0 0 1 3 3v22a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z" fill="url(#gfb)"/><rect x="7" y="13.5" width="34" height="12" rx="1.2" fill="#fff"/><rect x="9" y="15.5" width="30" height="10" rx="1" fill="#e9eef5"/><path d="M3 19.5A2.5 2.5 0 0 1 5.5 17h37a2.5 2.5 0 0 1 2.5 2.5V37a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z" fill="url(#gff)"/><path d="M3 19.5A2.5 2.5 0 0 1 5.5 17h37a2.5 2.5 0 0 1 2.5 2.5v1H3z" fill="#fff" opacity=".4"/></svg>`;
+const file = (c, t) => {
+  const wide = t.length > 2;
+  return `<svg viewBox="0 0 48 48"><path d="M11 3h19l10 10v31a1 1 0 0 1-1 1H11a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" fill="#fafafa" stroke="#b8b8b8" stroke-width=".8"/><path d="M30 3v9a1 1 0 0 0 1 1h9" fill="#e2e2e2" stroke="#b8b8b8" stroke-width=".8"/><path d="M15 33h20M15 37h20M15 41h13" stroke="#d0d0d0" stroke-width="1.5"/><rect x="5" y="${wide ? 16 : 14}" width="${wide ? 25 : 18}" height="${wide ? 13 : 18}" rx="2.2" fill="${c}"/><text x="${wide ? 17.5 : 14}" y="${wide ? 25.6 : 27.3}" font-size="${wide ? 8.5 : 12.5}" font-weight="700" text-anchor="middle" fill="#fff" font-family="Segoe UI,Arial,sans-serif">${t}</text></svg>`;
 };
-const file = (c, t) => `<svg viewBox="0 0 48 48"><path d="M10 4h20l10 10v30H10z" fill="#fff" stroke="#c8c8c8"/><path d="M30 4v10h10" fill="#dcdcdc"/><rect x="5" y="21" width="${t.length > 2 ? 28 : 22}" height="16" rx="2" fill="${c}"/><text x="${t.length > 2 ? 19 : 16}" y="33" font-size="${t.length > 2 ? 9 : 11}" font-weight="700" text-anchor="middle" fill="#fff" font-family="Segoe UI,Arial,sans-serif">${t}</text></svg>`;
-const ART = { word: file('#2b579a','W'), pdf: file('#d93025','PDF'), txt: file('#6e6e6e','TXT'),
-  zip: file('#c49a00','ZIP'), ppt: file('#c43e1c','P'), xls: file('#217346','X'), ...SVG };
+const IMG = `<svg viewBox="0 0 48 48"><defs><linearGradient id="gsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fb4ff"/><stop offset="1" stop-color="#bfe3ff"/></linearGradient></defs><rect x="4" y="8" width="40" height="32" rx="2.5" fill="#fff"/><rect x="6.5" y="10.5" width="35" height="27" rx="1" fill="url(#gsky)"/><circle cx="33" cy="17" r="3.4" fill="#ffe066"/><path d="M6.5 37.5 18 23l8 9 5-5 10.5 10.5z" fill="#2f8f46"/><path d="M6.5 37.5 18 23l4 4.5-8 10z" fill="#3fae5a"/></svg>`;
+const BIN = `<svg viewBox="0 0 48 48"><defs><linearGradient id="gbin" x1="0" x2="1"><stop offset="0" stop-color="#c7d2df"/><stop offset=".5" stop-color="#f6f9fc"/><stop offset="1" stop-color="#b3c0cf"/></linearGradient></defs><path d="M10 13h28l-3 29a3 3 0 0 1-3 2.6H16a3 3 0 0 1-3-2.6z" fill="url(#gbin)" stroke="#8796a8" stroke-width=".8"/><ellipse cx="24" cy="13" rx="14" ry="3" fill="#e8edf3" stroke="#8796a8" stroke-width=".8"/><path d="M18 21l1 18M24 21v18M30 21l-1 18" stroke="#9cadc0" stroke-width="1.3" stroke-linecap="round"/></svg>`;
+const VIDEO = `<svg viewBox="0 0 48 48"><defs><linearGradient id="gvid" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4b3f72"/><stop offset="1" stop-color="#1f1a33"/></linearGradient></defs><rect x="4" y="9" width="40" height="30" rx="3" fill="url(#gvid)"/><rect x="4" y="9" width="40" height="4" rx="2" fill="#000" opacity=".3"/><circle cx="24" cy="25" r="8" fill="#fff" opacity=".92"/><path d="m21.5 21 7 4-7 4z" fill="#3b3157"/></svg>`;
+const EXE = `<svg viewBox="0 0 48 48"><defs><linearGradient id="gexe" x1="0" x2="1"><stop offset="0" stop-color="#2b7de0"/><stop offset="1" stop-color="#5aa9ff"/></linearGradient></defs><rect x="5" y="8" width="38" height="32" rx="3" fill="#fbfdff" stroke="#97a6b8" stroke-width=".8"/><path d="M5 11a3 3 0 0 1 3-3h32a3 3 0 0 1 3 3v4H5z" fill="url(#gexe)"/><rect x="10" y="20" width="12" height="12" rx="2" fill="#d6e6fa"/><rect x="25" y="21" width="13" height="2.6" fill="#c9d3de"/><rect x="25" y="26" width="10" height="2.6" fill="#c9d3de"/></svg>`;
+const ART = { folder: FOLDER, img: IMG, bin: BIN, video: VIDEO, exe: EXE,
+  word: file('#2b579a','W'), pdf: file('#d93025','PDF'), txt: file('#6e6e6e','TXT'),
+  zip: file('#b8860b','ZIP'), ppt: file('#c43e1c','P'), xls: file('#217346','X') };
 const WARN_SVG = `<path d="M20 3 2 36h36z" fill="#ffb900" stroke="#d99a00" stroke-width="1.5" stroke-linejoin="round"/><rect x="18.3" y="13" width="3.4" height="13" rx="1.5" fill="#222"/><circle cx="20" cy="30.5" r="2" fill="#222"/>`;
 const OK_SVG = `<circle cx="20" cy="20" r="17" fill="#2f9e44"/><path d="m12 20.5 5.5 5.5L28.5 14" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
 const GEAR_SVG = `<circle cx="20" cy="20" r="17" fill="#2b88d8"/><circle cx="20" cy="20" r="7" fill="none" stroke="#fff" stroke-width="3"/><path d="M20 6v6M20 28v6M6 20h6M28 20h6M10 10l4 4M26 26l4 4M30 10l-4 4M14 26l-4 4" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`;
 
 const ITEMS = [
-  ['bin','Recycle Bin'], ['folder','New folder'], ['folder','New folder (2)'], ['folder','New folder (7)'],
-  ['word','homework_FINAL.docx'], ['word','homework_FINAL_final2.docx'], ['img','Screenshot (148).png'],
-  ['img','Screenshot (149).png'], ['img','meme.jpg'], ['img','meme_real.jpg'], ['zip','stuff.zip'],
-  ['zip','old stuff.zip'], ['txt','New Text Document.txt'], ['txt','passwords (not).txt'], ['exe','setup (3).exe'],
-  ['exe','game_installer.exe'], ['folder','DO NOT OPEN'], ['folder','game mods'], ['video','cat.mp4'],
-  ['video','recording_0001.mp4'], ['pdf','resume_v12.pdf'], ['pdf','lecture notes.pdf'], ['ppt','presentation REAL.pptx'],
-  ['xls','budget??.xlsx'], ['img','IMG_4021.HEIC'], ['folder','random'],
+  ['bin','Recycle Bin'], ['folder','New folder'], ['word','homework_FINAL.docx'], ['img','Screenshot (148).png'],
+  ['folder','game mods'], ['exe','game_installer.exe'], ['pdf','lecture notes.pdf'], ['folder','New folder (2)'],
+  ['img','meme.jpg'], ['zip','stuff.zip'], ['txt','New Text Document.txt'], ['video','cat.mp4'], ['xls','budget??.xlsx'],
+  ['word','homework_FINAL_final2.docx'], ['img','Screenshot (149).png'], ['img','meme_real.jpg'], ['zip','old stuff.zip'],
+  ['txt','passwords (not).txt'], ['exe','setup (3).exe'], ['folder','DO NOT OPEN'], ['video','recording_0001.mp4'],
+  ['pdf','resume_v12.pdf'], ['ppt','presentation REAL.pptx'], ['img','IMG_4021.HEIC'], ['folder','random'], ['folder','New folder (7)'],
 ];
 
 // ================= setup =================
 const $ = id => document.getElementById(id);
 const popup = $('popup'), splash = $('splash'), term = $('term'), btns = $('btns');
-const TASKBAR = 48, IW = 78, IH = 92;
-const W = () => window.innerWidth, H = () => window.innerHeight - TASKBAR;
+let MODE = 'demo';
+const TB = () => MODE === 'demo' ? 48 : Math.round(innerHeight * 0.055);   // taskbar height
+const W = () => innerWidth, H = () => innerHeight - TB();
+const CW = 84, CH = 102;                                                 // demo icon grid cell
 const rand = (a, b) => a + Math.random() * (b - a);
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
-// icon modes: 'free' = on the desktop, 'hidden' = in the pile behind the window
-const icons = ITEMS.map(([type, name]) => {
-  const el = document.createElement('div');
-  el.className = 'icon';
-  el.innerHTML = `<div class="in">${ART[type]}<span>${name}</span></div>`;
-  $('icons').appendChild(el);
-  const ic = { el, name, x: 0, y: 0, tx: 0, ty: 0, k: .1, mode: 'free', ax: 0, ay: 0, fx: Math.random(), fy: Math.random() };
-  scatter(ic, true);
-  return ic;
-});
-
-function scatter(ic, instant) {
-  ic.mode = 'free';
-  ic.k = rand(.07, .13);
-  ic.tx = rand(8, Math.max(9, W() - IW - 8));
-  ic.ty = rand(8, Math.max(9, H() - IH - 8));
-  if (instant) { ic.x = ic.tx; ic.y = ic.ty; }
-}
-
+let icons = [];
 const pos = { x: 0, y: 0 };     // where the window is
 let state = 'idle', busy = false;
 
-// spot inside the pile for each icon, kept fully inside the window so nothing peeks out
+function makeIcon(name, inner, extraClass) {
+  const el = document.createElement('div');
+  el.className = 'icon' + (extraClass ? ' ' + extraClass : '');
+  el.innerHTML = '<div class="in"></div>';
+  if (typeof inner === 'string') el.firstChild.innerHTML = inner; else el.firstChild.appendChild(inner);
+  $('icons').appendChild(el);
+  return { el, name, x: 0, y: 0, tx: 0, ty: 0, k: .1, mode: 'free', ax: 0, ay: 0, fx: Math.random(), fy: Math.random() };
+}
+function placeHome(ic) {
+  const h = ic.home();
+  ic.mode = 'free';
+  ic.x = ic.tx = h.x; ic.y = ic.ty = h.y;
+  ic.el.style.transform = `translate(${h.x}px,${h.y}px)`;
+}
+function applySize(ic) {
+  if (MODE !== 'custom') return;
+  const s = ic.size(), c = ic.el.querySelector('canvas');
+  ic.el.style.width = s.w + 'px';
+  c.style.width = s.w + 'px'; c.style.height = s.h + 'px';
+}
+
+// ---------- demo desktop: icons snapped to a grid like a real desktop ----------
+function gridDims() { return { cols: Math.max(1, Math.floor((W() - 12) / CW)), rows: Math.max(1, Math.floor((H() - 12) / CH)) }; }
+function buildDemo() {
+  MODE = 'demo';
+  $('icons').innerHTML = ''; icons = [];
+  $('wall').style.display = 'block';
+  $('desktop').style.backgroundImage = '';
+  $('taskbar').style.display = 'flex';
+  drawWallpaper();
+  const { cols, rows } = gridDims();
+  const used = new Set();
+  ITEMS.forEach(([type, name], i) => {
+    let c, r, tries = 0;
+    if (i < 13) { c = Math.floor(i / rows); r = i % rows; }           // neat columns on the left…
+    else do { c = Math.floor(Math.random() * cols); r = Math.floor(Math.random() * rows); }   // …then dragged around
+         while ((used.has(c + ',' + r) || c < 2) && ++tries < 300);
+    used.add(c + ',' + r);
+    const ic = makeIcon(name, ART[type] + `<span>${name}</span>`);
+    ic.size = () => ({ w: 78, h: 94 });
+    ic.home = () => { const g = gridDims(); return { x: 6 + Math.min(c, g.cols - 1) * CW, y: 6 + Math.min(r, g.rows - 1) * CH }; };
+    placeHome(ic);
+    icons.push(ic);
+  });
+}
+
+// ---------- custom desktop from the two screenshots ----------
+function buildCustom(det) {
+  MODE = 'custom';
+  $('icons').innerHTML = ''; icons = [];
+  $('wall').style.display = 'none';
+  $('desktop').style.backgroundImage = `url(${det.bgURL})`;
+  $('taskbar').style.display = 'none';                     // their screenshot already has a taskbar
+  det.boxes.forEach((b, i) => {
+    const ic = makeIcon(`desktop item #${i + 1}`, b.canvas, 'custom');
+    ic.size = () => ({ w: b.w / det.iw * W(), h: b.h / det.ih * innerHeight });
+    ic.home = () => ({ x: b.x / det.iw * W(), y: b.y / det.ih * innerHeight });
+    applySize(ic); placeHome(ic);
+    icons.push(ic);
+  });
+}
+
+// Compare "with icons" vs "without icons" to find each icon and cut it out.
+function detectIcons(A, B) {
+  const iw = A.naturalWidth, ih = A.naturalHeight;
+  const grab = (im, w, h) => {
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0, w, h);
+    return g;
+  };
+  // 1. find changed pixels on a smaller copy (fast)
+  const s = Math.min(1, 960 / iw), sw = Math.max(1, Math.round(iw * s)), sh = Math.max(1, Math.round(ih * s));
+  const a = grab(A, sw, sh).getImageData(0, 0, sw, sh).data, b = grab(B, sw, sh).getImageData(0, 0, sw, sh).data;
+  const m = new Uint8Array(sw * sh);
+  const top = Math.floor(sh * .03), bot = Math.floor(sh * .93);     // skip menu bar / taskbar (clock changes)
+  for (let y = top; y < bot; y++) for (let x = 0; x < sw; x++) {
+    const i = y * sw + x, p = i * 4;
+    if (Math.abs(a[p] - b[p]) + Math.abs(a[p + 1] - b[p + 1]) + Math.abs(a[p + 2] - b[p + 2]) > 60) m[i] = 1;
+  }
+  // 2. grow a little so an icon and its label join into one blob
+  const R = 2, t = new Uint8Array(sw * sh), dm = new Uint8Array(sw * sh);
+  for (let y = 0; y < sh; y++) for (let x = 0; x < sw; x++) if (m[y * sw + x])
+    for (let d = -R; d <= R; d++) { const xx = x + d; if (xx >= 0 && xx < sw) t[y * sw + xx] = 1; }
+  for (let y = 0; y < sh; y++) for (let x = 0; x < sw; x++) if (t[y * sw + x])
+    for (let d = -R; d <= R; d++) { const yy = y + d; if (yy >= 0 && yy < sh) dm[yy * sw + x] = 1; }
+  // 3. connected blobs -> boxes
+  const lab = new Int32Array(sw * sh), raw = [], stack = [];
+  for (let i = 0; i < sw * sh; i++) {
+    if (!dm[i] || lab[i]) continue;
+    const id = raw.length + 1;
+    let x0 = sw, y0 = sh, x1 = 0, y1 = 0, count = 0;
+    lab[i] = id; stack.push(i);
+    while (stack.length) {
+      const j = stack.pop(), x = j % sw, y = (j / sw) | 0;
+      if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+      count += m[j];
+      if (x > 0 && dm[j - 1] && !lab[j - 1]) { lab[j - 1] = id; stack.push(j - 1); }
+      if (x < sw - 1 && dm[j + 1] && !lab[j + 1]) { lab[j + 1] = id; stack.push(j + 1); }
+      if (y > 0 && dm[j - sw] && !lab[j - sw]) { lab[j - sw] = id; stack.push(j - sw); }
+      if (y < sh - 1 && dm[j + sw] && !lab[j + sw]) { lab[j + sw] = id; stack.push(j + sw); }
+    }
+    raw.push({ x0, y0, x1, y1, count });
+  }
+  let kept = raw.filter(r => r.count >= 10 && (r.x1 - r.x0 + 1) * (r.y1 - r.y0 + 1) >= 40);
+  // 3b. join each label (wide, short blob) to the icon picture right above it
+  kept.sort((p, q) => p.y0 - q.y0);
+  const bw = r => r.x1 - r.x0 + 1, bh = r => r.y1 - r.y0 + 1;
+  for (const r of kept) r.hasLabel = false;
+  const merged = [];
+  for (const B of kept) {
+    const labelLike = bh(B) <= .75 * bw(B);
+    let best = null, bestGap = Infinity;
+    if (labelLike) for (const A of merged) {
+      if (A.hasLabel) continue;
+      const gap = B.y0 - A.y1, ov = Math.min(A.x1, B.x1) - Math.max(A.x0, B.x0);
+      if (gap < -2 || gap > Math.max(6 * s, .3 * bw(A)) || ov < .35 * Math.min(bw(A), bw(B))) continue;
+      if (gap < bestGap) { best = A; bestGap = gap; }
+    }
+    if (best) {
+      best.x0 = Math.min(best.x0, B.x0); best.x1 = Math.max(best.x1, B.x1); best.y1 = Math.max(best.y1, B.y1);
+      best.count += B.count; best.hasLabel = true;
+    } else merged.push(B);
+  }
+  kept = merged;
+  if (!kept.length || kept.length > 150) return { iw, ih, boxes: kept.length ? new Array(kept.length) : [] };
+  // 4. cut each icon out at full resolution, making unchanged pixels transparent
+  const ga = grab(A, iw, ih), gb = grab(B, iw, ih);
+  const boxes = kept.map(r => {
+    const x = Math.max(0, Math.floor(r.x0 / s) - 2), y = Math.max(0, Math.floor(r.y0 / s) - 2);
+    const w = Math.min(iw, Math.ceil((r.x1 + 1) / s) + 2) - x, h = Math.min(ih, Math.ceil((r.y1 + 1) / s) + 2) - y;
+    const da = ga.getImageData(x, y, w, h), db = gb.getImageData(x, y, w, h).data, px = da.data;
+    for (let p = 0; p < px.length; p += 4) {
+      const d = Math.abs(px[p] - db[p]) + Math.abs(px[p + 1] - db[p + 1]) + Math.abs(px[p + 2] - db[p + 2]);
+      px[p + 3] = d <= 24 ? 0 : d >= 120 ? 255 : Math.round((d - 24) * 255 / 96);
+    }
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    c.getContext('2d').putImageData(da, 0, 0);
+    return { x, y, w, h, canvas: c };
+  });
+  return { iw, ih, boxes };
+}
+
+// ---------- realistic wallpaper (drawn, so it fits any screen) ----------
+function drawWallpaper() {
+  const c = $('wall'), dpr = Math.min(2, window.devicePixelRatio || 1), w = innerWidth, h = innerHeight;
+  c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+  const g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const bg = g.createLinearGradient(0, 0, 0, h);
+  bg.addColorStop(0, '#070b24'); bg.addColorStop(.55, '#191452'); bg.addColorStop(1, '#2a0f45');
+  g.fillStyle = bg; g.fillRect(0, 0, w, h);
+  const glow = (x, y, r, col) => { const rg = g.createRadialGradient(x, y, 0, x, y, r); rg.addColorStop(0, col); rg.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = rg; g.fillRect(0, 0, w, h); };
+  glow(w * .72, h * .36, Math.max(w, h) * .45, 'rgba(255,110,180,.30)');
+  glow(w * .22, h * .68, Math.max(w, h) * .5, 'rgba(80,120,255,.26)');
+  const layers = [
+    { b: .40, amp: .07, f: 1.2, ph: .3, c: ['#3b2a9e', '#b04fd6'], a: .55 },
+    { b: .50, amp: .08, f: .9, ph: 2.1, c: ['#2a3fb8', '#7a4ee0'], a: .6 },
+    { b: .60, amp: .06, f: 1.5, ph: 4.0, c: ['#5a2ab0', '#ff6fb1'], a: .5 },
+    { b: .71, amp: .07, f: .8, ph: 1.2, c: ['#1d2f8f', '#5b6cff'], a: .72 },
+    { b: .84, amp: .05, f: 1.3, ph: 5.0, c: ['#140f45', '#3b1f7a'], a: .92 },
+  ];
+  for (const L of layers) {
+    const yAt = x => h * (L.b + L.amp * Math.sin(x / w * Math.PI * 2 * L.f + L.ph) + L.amp * .45 * Math.sin(x / w * Math.PI * 2 * L.f * 2.3 + L.ph * 1.7));
+    g.beginPath(); g.moveTo(0, h);
+    for (let x = 0; x <= w + 8; x += 8) g.lineTo(x, yAt(x));
+    g.lineTo(w, h); g.closePath();
+    const lg = g.createLinearGradient(0, 0, w, 0); lg.addColorStop(0, L.c[0]); lg.addColorStop(1, L.c[1]);
+    g.save(); g.globalAlpha = L.a; g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 40; g.shadowOffsetY = -8;
+    g.fillStyle = lg; g.fill(); g.restore();
+    g.beginPath();
+    for (let x = 0; x <= w + 8; x += 8) { const y = yAt(x); x ? g.lineTo(x, y) : g.moveTo(x, y); }
+    g.strokeStyle = 'rgba(255,255,255,.13)'; g.lineWidth = 1.2; g.stroke();
+  }
+  const vg = g.createRadialGradient(w / 2, h / 2, Math.min(w, h) * .3, w / 2, h / 2, Math.max(w, h) * .75);
+  vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.45)');
+  g.fillStyle = vg; g.fillRect(0, 0, w, h);
+}
+
+// spot behind the window for each hidden icon, kept fully inside it
 function pileSpot(ic) {
-  const pw = popup.offsetWidth, ph = popup.offsetHeight;
-  return { x: ic.ax + 6 + ic.fx * Math.max(0, pw - IW - 12),
-           y: ic.ay + 40 + ic.fy * Math.max(0, ph - IH - 50) };
+  const pw = popup.offsetWidth, ph = popup.offsetHeight, s = ic.size();
+  return { x: ic.ax + 6 + ic.fx * Math.max(0, pw - s.w - 12),
+           y: ic.ay + 40 + ic.fy * Math.max(0, ph - s.h - 50) };
 }
 
 // ================= animation loop =================
@@ -220,8 +423,9 @@ function log(text, cls) {
   term.scrollTop = term.scrollHeight;
 }
 const VERBS = ['scanning', 'indexing', 'hashing', 'analyzing', 'compressing', 'defragmenting', 'sorting', 'verifying', 'optimizing'];
+const fname = () => MODE === 'custom' ? pick(icons).name : pick(ITEMS)[1];
 const NOISE = [
-  () => [`${pick(VERBS)} C:\\Users\\you\\Desktop\\${pick(ITEMS)[1]}`],
+  () => [`${pick(VERBS)} C:\\Users\\you\\Desktop\\${fname()}`],
   () => [`0x${hex(8)}  ${hex(2)} ${hex(2)} ${hex(2)} ${hex(2)} ${hex(2)} ${hex(2)} ${hex(2)} ${hex(2)}`, 'dim'],
   () => [`load module tidy_${pick(['core', 'grid', 'icons', 'vibes', 'sort', 'mess'])}.dll ... OK`, 'ok'],
   () => [`[ OK ] sector ${Math.floor(rand(1, 999))}/1024 clean`, 'ok'],
@@ -251,9 +455,7 @@ function shake() {
   popup.classList.remove('shake'); void popup.offsetWidth; popup.classList.add('shake');
   setTimeout(() => popup.classList.remove('shake'), 420);
 }
-function head(icon, title, sub) {
-  $('headIcon').innerHTML = icon; $('h2').textContent = title; $('sub').innerHTML = sub;
-}
+function head(icon, title, sub) { $('headIcon').innerHTML = icon; $('h2').textContent = title; $('sub').innerHTML = sub; }
 function setButtons(note, list) {
   btns.innerHTML = note ? `<span class="note">${note}</span>` : '';
   list.forEach(([label, primary, fn]) => {
@@ -266,10 +468,11 @@ function setButtons(note, list) {
 
 // ---------- 1. launch splash ----------
 async function launch(again) {
-  $('tbClean').classList.add('on');
+  if (MODE === 'demo') $('tbClean').classList.add('on');
   showWin(splash);
-  const msgs = ['Loading modules…', 'Checking for updates…', 'Scanning desktop…', 'Almost ready…'];
-  for (const m of msgs) { $('splashMsg').textContent = m; await sleep(rand(450, 750)); }
+  for (const m of ['Loading modules…', 'Checking for updates…', 'Scanning desktop…', 'Almost ready…']) {
+    $('splashMsg').textContent = m; await sleep(rand(450, 750));
+  }
   splash.classList.remove('show');
   term.innerHTML = '';
   showWin(popup);
@@ -296,7 +499,7 @@ function ask(again) {
   }]]);
 }
 
-// ---------- 3. the "cleaning" ----------
+// ---------- 3. the "cleaning" (about 4 seconds) ----------
 async function clean() {
   if (state === 'cleaning') return;
   state = 'cleaning';
@@ -306,22 +509,19 @@ async function clean() {
   for (let i = 0; i < 10; i++) { noise(); await sleep(rand(20, 50)); }
 
   const order = icons.filter(ic => ic.mode === 'free').sort(() => Math.random() - .5);
-  const n = order.length;
+  const n = order.length, per = 3600 / Math.max(1, n);
   for (let i = 0; i < n; i++) {
     const ic = order[i];
-    for (let j = 0, m = Math.floor(rand(1, 4)); j < m; j++) { noise(); await sleep(rand(15, 40)); }
+    for (let j = 0, m = Math.floor(rand(1, 4)); j < m; j++) { noise(); await sleep(rand(10, 25)); }
     vanish(ic);
     log(`[REMOVED] ${ic.name}`, 'rm');
     $('fill').style.width = ((i + 1) / n * 100) + '%';
-    await sleep(rand(30, 110));
+    await sleep(rand(.4, 1) * per);
   }
   for (let i = 0; i < 6; i++) { noise(); await sleep(rand(20, 50)); }
   log(`done. ${n} items cleaned. desktop is spotless.`, 'ok');
   finished();
 }
-
-// make an icon "disappear": shrink it, then secretly drop it into the pile behind the window
-function vanish(ic) { poofTo(ic, () => { ic.mode = 'hidden'; ic.ax = pos.x; ic.ay = pos.y; return pileSpot(ic); }); }
 
 // shrink away, jump to a new spot, then pop back in there (no sliding)
 function poofTo(ic, where) {
@@ -333,6 +533,8 @@ function poofTo(ic, where) {
     ic.el.classList.remove('poof');
   }, 380);
 }
+function hideBehind(ic) { ic.mode = 'hidden'; ic.ax = pos.x; ic.ay = pos.y; return pileSpot(ic); }
+function vanish(ic) { poofTo(ic, () => hideBehind(ic)); }
 
 // ---------- 4. done ----------
 function finished() {
@@ -346,7 +548,7 @@ function finished() {
   }]]);
 }
 
-// ---------- closing ----------
+// ---------- closing: icons pop back to where they were ----------
 $('xbtn').onclick = async () => {
   if (state === 'cleaning') { shake(); log('[WARN] cannot close while cleaning', 'warn'); return; }
   if (busy) return;
@@ -355,7 +557,7 @@ $('xbtn').onclick = async () => {
   popup.classList.remove('show');
   $('tbClean').classList.remove('on');
   state = 'idle';
-  if (wasDone) icons.forEach(ic => setTimeout(() => poofTo(ic, () => { scatter(ic); return { x: ic.tx, y: ic.ty }; }), rand(0, 600)));
+  if (wasDone) icons.forEach(ic => setTimeout(() => poofTo(ic, () => { ic.mode = 'free'; return ic.home(); }), rand(0, 600)));
   await sleep(wasDone ? 3500 : 2000);
   busy = false;
   launch(true);
@@ -373,26 +575,25 @@ popup.addEventListener('pointermove', e => { if (drag) place(e.clientX - drag.dx
 function endDrag() {
   if (!drag) return;
   drag = null;
-  const hidden = icons.filter(ic => ic.mode === 'hidden' && (ic.ax !== pos.x || ic.ay !== pos.y));
-  if (!hidden.length) return;
-  if (hidden.length && state === 'done') log(`[WARN] window moved. ${hidden.length} items exposed!`, 'warn');
-  // wait 1 second, then everything sneaks back behind the window
+  const exposed = icons.filter(ic => ic.mode === 'hidden' && (ic.ax !== pos.x || ic.ay !== pos.y));
+  if (!exposed.length) return;
+  if (state === 'done') log(`[WARN] window moved. ${exposed.length} items exposed!`, 'warn');
+  // wait 1 second, then each exposed icon vanishes and reappears hidden behind the window
   settleTimer = setTimeout(() => {
-    // each exposed icon vanishes in random order and reappears hidden behind the window
-    hidden.forEach(ic => setTimeout(() => poofTo(ic, () => { ic.ax = pos.x; ic.ay = pos.y; return pileSpot(ic); }), rand(0, 450)));
-    if (hidden.length && state === 'done') { log('re-organizing…', 'cy'); setTimeout(() => log(`[ OK ] ${hidden.length} items organized`, 'ok'), 700); }
+    exposed.forEach(ic => setTimeout(() => poofTo(ic, () => hideBehind(ic)), rand(0, 450)));
+    if (state === 'done') { log('re-organizing…', 'cy'); setTimeout(() => log(`[ OK ] ${exposed.length} items organized`, 'ok'), 700); }
   }, 1000);
 }
 popup.addEventListener('pointerup', endDrag);
 popup.addEventListener('pointercancel', endDrag);
 
 window.addEventListener('resize', () => {
-  if (popup.classList.contains('show')) { place(pos.x, pos.y); icons.forEach(ic => { if (ic.mode === 'hidden') { ic.ax = pos.x; ic.ay = pos.y; const s = pileSpot(ic); ic.x = ic.tx = s.x; ic.y = ic.ty = s.y; } }); }
+  if (MODE === 'demo') drawWallpaper();
+  if (popup.classList.contains('show')) place(pos.x, pos.y);
   icons.forEach(ic => {
-    if (ic.mode === 'free') {
-      ic.tx = Math.min(ic.tx, Math.max(8, W() - IW - 8));
-      ic.ty = Math.min(ic.ty, Math.max(8, H() - IH - 8));
-    }
+    applySize(ic);
+    if (ic.mode === 'free') placeHome(ic);
+    else { const s = hideBehind(ic); ic.x = ic.tx = s.x; ic.y = ic.ty = s.y; }
   });
 });
 
@@ -403,14 +604,51 @@ function clock() {
 }
 clock(); setInterval(clock, 10000);
 
-// ================= start =================
-$('go').onclick = () => {
-  const el = document.documentElement;
-  const fs = el.requestFullscreen || el.webkitRequestFullscreen;
+// ================= start screen =================
+buildDemo();
+const shots = {};
+let det = null;
+function status(text, cls) { const el = $('status'); el.textContent = text; el.className = 'status' + (cls ? ' ' + cls : ''); }
+
+['with', 'without'].forEach(k => {
+  const z = $('z_' + k), inp = z.querySelector('input');
+  const take = async f => {
+    if (!f) return;
+    try {
+      const url = URL.createObjectURL(f), im = new Image();
+      im.src = url; await im.decode();
+      shots[k] = { im, url };
+      z.style.backgroundImage = `url(${url})`; z.classList.add('has');
+      findIcons();
+    } catch (e) { status("Couldn't open that image. Try a PNG or JPG screenshot.", 'err'); }
+  };
+  inp.onchange = () => take(inp.files[0]);
+  z.ondragover = e => { e.preventDefault(); z.classList.add('over'); };
+  z.ondragleave = () => z.classList.remove('over');
+  z.ondrop = e => { e.preventDefault(); z.classList.remove('over'); take(e.dataTransfer.files[0]); };
+});
+
+async function findIcons() {
+  det = null; $('goMine').disabled = true;
+  if (!shots.with || !shots.without) { status(`Now add screenshot ${shots.with ? 2 : 1}.`); return; }
+  status('Finding your icons…');
+  await sleep(30);
+  try {
+    const d = detectIcons(shots.with.im, shots.without.im);
+    if (!d.boxes.length) status('No icons found. Screenshot 1 needs icons, and screenshot 2 must be the same desktop without them.', 'err');
+    else if (d.boxes.length > 150) status('These two look too different. Use two screenshots of the same desktop: one with icons, one without.', 'err');
+    else { det = d; det.bgURL = shots.without.url; status(`Found ${d.boxes.length} icons ✔ Ready to launch.`, 'ok'); $('goMine').disabled = false; }
+  } catch (e) { status("Couldn't read those screenshots.", 'err'); }
+}
+
+function begin() {
+  const el = document.documentElement, fs = el.requestFullscreen || el.webkitRequestFullscreen;
   if (fs) { try { const r = fs.call(el); if (r && r.catch) r.catch(() => {}); } catch (e) {} }
   $('start').remove();
-  setTimeout(() => { icons.forEach(ic => scatter(ic, true)); launch(false); }, 1200);
-};
+  setTimeout(() => launch(false), 1200);
+}
+$('goMine').onclick = () => { if (det) { buildCustom(det); begin(); } };
+$('goDemo').onclick = begin;
 </script>
 </body>
 </html>
